@@ -2,7 +2,6 @@
 import unittest
 
 from service import create_app, db
-from service.models import Account
 
 
 ACCOUNT_DATA = {
