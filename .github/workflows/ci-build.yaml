@@ -27,4 +27,4 @@ jobs:
       - name: Lint with Pylint
         run: pylint service run.py
       - name: Run unit tests with coverage
-        run: pytest --cov=service --cov-report=term-missing
+        run: python -m pytest --cov=service --cov-report=term-missing
