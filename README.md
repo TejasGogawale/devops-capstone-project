@@ -10,7 +10,7 @@ A Flask REST API microservice for customer accounts, built as the DevOps Capston
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -37,24 +37,24 @@ Every account uses `name`, `email`, `address`, and `phone_number`. Create and up
 
 ## Tests and quality
 
+Run the unit tests and coverage report:
+
 ```bash
-nosetests
+pytest --cov=service --cov-report=term-missing
 flake8 service tests run.py
 pylint service run.py
 ```
 
-The `setup.cfg` file configures Nose's verbose, colored spec output and coverage reporting. Confirm the actual coverage percentage locally after installing dependencies.
-
 ## Example
 
 ```bash
-curl -i -X POST http://127.0.0.1:5000/accounts \\
-  -H "Content-Type: application/json" \\
+curl -i -X POST http://127.0.0.1:5000/accounts \
+  -H "Content-Type: application/json" \
   -d '{"name":"John Doe","email":"john@doe.com","address":"123 Main St.","phone_number":"555-1212"}'
 curl -i http://127.0.0.1:5000/accounts
 curl -i http://127.0.0.1:5000/accounts/1
-curl -i -X PUT http://127.0.0.1:5000/accounts/1 \\
-  -H "Content-Type: application/json" \\
+curl -i -X PUT http://127.0.0.1:5000/accounts/1 \
+  -H "Content-Type: application/json" \
   -d '{"name":"John Doe","email":"john@doe.com","address":"123 Main St.","phone_number":"555-1111"}'
 curl -i -X DELETE http://127.0.0.1:5000/accounts/1
 ```
